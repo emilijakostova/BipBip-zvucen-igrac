@@ -1,0 +1,99 @@
+:root {
+  --background: #06123a;
+  --text: #ffe14d;
+  --player: #7fd4ff;
+  --target: #ff9f43;
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--text);
+  font: 700 clamp(1.15rem, 1rem + 0.8vw, 1.5rem) / 1.35 Verdana, 'Segoe UI', sans-serif;
+  overscroll-behavior: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  max-width: 60rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+.play-area, .stage { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+h1 { margin: 0; font-size: 1.6em; }
+.status { margin: 0; }
+.message { min-height: 2.7em; margin: 0; font-size: 1.2em; }
+
+button {
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  border: 4px solid var(--text);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+button.primary { background: var(--text); color: var(--background); }
+.restart { padding-inline: 1.5rem; }
+.restart small { display: block; font-size: 0.75em; }
+.stage button.primary { padding: 1rem 2rem; font-size: 1.4em; }
+button:focus-visible, input:focus-visible { outline: 6px solid var(--player); outline-offset: 3px; }
+
+.maze-box { width: min(100%, 42vh); }
+.maze { display: block; width: 100%; height: 100%; }
+.walls line { stroke: var(--text); stroke-width: 12; stroke-linecap: square; }
+.goal { fill: var(--background); stroke: var(--target); stroke-width: 9; }
+.player { fill: var(--player); }
+
+.pad { display: flex; flex-direction: column; gap: 0.75rem; }
+.arrows {
+  display: grid;
+  grid-template-areas: '. up .' 'left down right';
+  grid-template-columns: repeat(3, minmax(4.5rem, 7rem));
+  grid-auto-rows: minmax(4.5rem, auto);
+  justify-content: center;
+  gap: 0.5rem;
+}
+.arrow { font-size: 1.8em; }
+.up { grid-area: up; }
+.left { grid-area: left; }
+.down { grid-area: down; }
+.right { grid-area: right; }
+.actions { display: flex; justify-content: center; gap: 0.5rem; }
+.actions button { padding-inline: 1rem; }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.controls button { padding-inline: 1rem; }
+.slider { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
+.slider input { width: 12rem; height: 2.5rem; accent-color: var(--text); }
+
+/* By touch the buttons fill the lower half and always stay in the same place. */
+.touch { padding: 0.5rem; }
+.touch.started .play-area { height: calc(100vh - 1rem); height: calc(100dvh - 1rem); }
+/* The whole start screen begins the game, so nothing else can be hit by accident. */
+.touch:not(.started) .controls { display: none; }
+.touch.started h1 { display: none; }
+.touch .restart { width: 100%; min-height: 2.9rem; padding-block: 0.2rem; flex: none; }
+.touch.started .stage { flex: 1 1 0; min-height: 0; width: 100%; overflow: auto; gap: 0.4rem; }
+.touch.started .status, .touch.started .message { flex: none; }
+.touch.started .message { min-height: 0; font-size: 1em; }
+.touch.started .maze-box { flex: 1 1 0; min-height: 4rem; width: 100%; }
+.touch .pad { flex: 0 0 52%; width: 100%; gap: 0.5rem; }
+.touch .arrows { flex: 2 1 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.touch .arrow { font-size: 2.2em; }
+.touch .actions { flex: 0.8 1 0; }
+.touch .actions button { flex: 1 1 0; min-width: 0; padding: 0.15rem; font-size: min(0.9em, 4vw); }
+.touch .pad, .touch .maze-box { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
